@@ -87,7 +87,7 @@ export const infoFaq = defineSection({
     ],
     closingHeading: "Chưa tìm thấy câu trả lời?",
     closingBody:
-      "<p>Hãy gửi câu hỏi đến <strong>melalogyvietnam@gmail.com</strong>. Đội ngũ Melalogy sẽ phản hồi trong 1–2 ngày làm việc.</p>",
+      "<p>Hãy gửi câu hỏi đến <strong>micabeautyvietnam@gmail.com</strong>. Đội ngũ Melalogy sẽ phản hồi trong 1–2 ngày làm việc.</p>",
   },
 });
 
@@ -114,7 +114,7 @@ export const infoShipping = defineSection({
       },
       {
         "heading": "Cần hỗ trợ một đơn hàng?",
-        "body": "<p>Vui lòng gửi email kèm mã đơn hàng, hình ảnh sản phẩm và mô tả tình trạng đến <strong>melalogyvietnam@gmail.com</strong>. Chúng tôi sẽ phản hồi trong 1–2 ngày làm việc.</p>"
+        "body": "<p>Vui lòng gửi email kèm mã đơn hàng, hình ảnh sản phẩm và mô tả tình trạng đến <strong>micabeautyvietnam@gmail.com</strong>. Chúng tôi sẽ phản hồi trong 1–2 ngày làm việc.</p>"
       }
     ],
   },
@@ -163,7 +163,7 @@ export const infoPrivacy = defineSection({
       },
       {
         "heading": "8. Liên hệ với chúng tôi",
-        "body": "<p>Nếu bạn có bất kỳ câu hỏi nào về chính sách bảo mật này hoặc cách chúng tôi xử lý dữ liệu, vui lòng liên hệ với chúng tôi qua:</p><div data-info-callout><p><strong>Email:</strong> melalogyvietnam@gmail.com<br /><strong>Điện thoại:</strong> 0702 899 707<br /><strong>Địa chỉ:</strong> 29D Cộng Hòa 3, Phường Phú Thọ Hòa, Thành phố Hồ Chí Minh</p></div>"
+        "body": "<p>Nếu bạn có bất kỳ câu hỏi nào về chính sách bảo mật này hoặc cách chúng tôi xử lý dữ liệu, vui lòng liên hệ với chúng tôi qua:</p><div data-info-callout><p><strong>Email:</strong> micabeautyvietnam@gmail.com<br /><strong>Điện thoại:</strong> 0706 678 184<br /><strong>Địa chỉ:</strong> Số 76/22C, Đường số 59, Phường An Hội Tây, TP. Hồ Chí Minh, Việt Nam</p></div>"
       }
     ],
   },
@@ -228,7 +228,7 @@ export const infoTerms = defineSection({
       },
       {
         "heading": "12. Thông tin liên hệ",
-        "body": "<p>Nếu bạn có bất kỳ câu hỏi nào về các Điều Khoản này, vui lòng liên hệ với chúng tôi:</p><div data-info-callout><p><strong>Email:</strong> melalogyvietnam@gmail.com<br /><strong>Điện thoại:</strong> 0702 899 707<br /><strong>Địa chỉ:</strong> 29D Cộng Hòa 3, Phường Phú Thọ Hòa, Thành phố Hồ Chí Minh</p></div>"
+        "body": "<p>Nếu bạn có bất kỳ câu hỏi nào về các Điều Khoản này, vui lòng liên hệ với chúng tôi:</p><div data-info-callout><p><strong>Email:</strong> micabeautyvietnam@gmail.com<br /><strong>Điện thoại:</strong> 0706 678 184<br /><strong>Địa chỉ:</strong> Số 76/22C, Đường số 59, Phường An Hội Tây, TP. Hồ Chí Minh, Việt Nam</p></div>"
       }
     ],
   },

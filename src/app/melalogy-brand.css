@@ -2301,6 +2301,86 @@ html {
   color: var(--mlg-white);
 }
 
+.mlg-footer__company {
+  width: var(--mlg-shell);
+  margin-inline: auto;
+  padding-block: clamp(1.75rem, 3vw, 2.25rem);
+  border-top: 1px solid color-mix(in oklab, var(--mlg-white) 10%, transparent);
+}
+
+.mlg-footer__company-name {
+  margin: 0 0 1.25rem;
+  color: var(--mlg-white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.mlg-footer__company-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 68rem;
+  margin: 0;
+}
+
+.mlg-footer__company-grid > div {
+  min-width: 0;
+}
+
+.mlg-footer__company-wide {
+  grid-column: span 1;
+}
+
+.mlg-footer__company-grid dt {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.35rem;
+  color: color-mix(in oklab, var(--mlg-white) 42%, transparent);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mlg-footer__company-grid dt svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: none;
+  color: var(--mlg-cherry);
+}
+
+.mlg-footer__company-grid dd {
+  margin: 0;
+  color: color-mix(in oklab, var(--mlg-white) 80%, transparent);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.mlg-footer__company-grid a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s var(--mlg-ease);
+}
+
+.mlg-footer__company-grid a:hover {
+  color: var(--mlg-white);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 64rem) {
+  .mlg-footer__company-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mlg-footer__company-wide {
+    grid-column: 1 / -1;
+  }
+}
+
 .mlg-footer--compact .mlg-footer__inner {
   gap: 1.25rem clamp(1.5rem, 4vw, 3rem);
   padding-block: clamp(1.5rem, 2.5vw, 2.25rem);
@@ -2332,9 +2412,26 @@ html {
     padding-block: 1.5rem;
   }
 
+  .mlg-footer__company-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .mlg-footer__company-grid dd {
+    font-size: 0.85rem;
+  }
+
+  .mlg-footer__legal nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 1rem;
+    width: 100%;
+  }
+
   .mlg-footer__legal {
     align-items: flex-start;
     padding-block: 1rem 1.25rem;
+    font-size: 0.76rem;
     line-height: 1.55;
   }
 }

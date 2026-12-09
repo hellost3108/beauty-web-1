@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Điều khoản dịch vụ",
-  description: "Điều khoản sử dụng website và dịch vụ của Melalogy.",
+  title: "Quy định chung",
+  description: "Quy định chung và điều khoản sử dụng website Melalogy.",
   alternates: { canonical: "/terms" },
 };
 

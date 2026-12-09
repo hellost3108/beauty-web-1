@@ -5,16 +5,15 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import BrandFooter from '@/components/melalogy/BrandFooter';
+import { POLICY_LINKS } from '@/lib/company';
 import { useSection } from '@/components/cms/SectionsProvider';
 import BrandNav from '@/components/melalogy/BrandNav';
 import styles from './InformationLayout.module.css';
 
 const informationLinks = [
     { href: '/contact', label: 'Liên hệ' },
-    { href: '/shipping-returns', label: 'Vận chuyển & đổi trả' },
     { href: '/faq', label: 'Câu hỏi thường gặp' },
-    { href: '/privacy', label: 'Chính sách bảo mật' },
-    { href: '/terms', label: 'Điều khoản dịch vụ' },
+    ...POLICY_LINKS,
 ];
 
 type InformationLayoutProps = {
@@ -29,7 +28,7 @@ type InformationLayoutProps = {
 const InformationLayout = ({ children, currentPath, eyebrow, intro, meta, title }: InformationLayoutProps) => {
     const contact = useSection('global.contact');
     const currentIndex = informationLinks.findIndex((link) => link.href === currentPath) + 1;
-    const hasContactDetails = ['/contact', '/privacy', '/shipping-returns', '/terms'].includes(currentPath);
+    const hasContactDetails = currentPath === '/contact' || POLICY_LINKS.some((link) => link.href === currentPath);
 
     return (
         <div className={styles.page} data-motion-page>
