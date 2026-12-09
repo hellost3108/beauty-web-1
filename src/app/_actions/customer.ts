@@ -1,6 +1,8 @@
 "use server";
 
+import { after } from "next/server";
 import { revalidatePath } from "next/cache";
+import { sendOrderToSheet } from "@/lib/googleSheet";
 import { createClient } from "@/lib/supabase/server";
 import { addressSchema, checkoutSchema } from "@/lib/validation/customer";
 import type { OrderRecord } from "@/types/customer";
@@ -101,7 +103,7 @@ export async function createOrder(input: unknown): Promise<ActionResult<{ orderC
 
   try {
     const { supabase, userId } = await requireUserId();
-    const { items, paymentMethod, saveAddress, ...shipping } = parsed.data;
+    const { items, paymentMethod, saveAddress, email, ...shipping } = parsed.data;
 
     const productIds = items.map((item) => item.productId);
     const { data: products, error: productsError } = await supabase
@@ -191,6 +193,30 @@ export async function createOrder(input: unknown): Promise<ActionResult<{ orderC
         is_default: false,
       });
     }
+
+    // Ghi đơn sang Google Sheet sau khi đã trả kết quả cho khách (không chặn, không làm hỏng đơn).
+    const sheetOrder = {
+      orderCode: order.order_code as string,
+      createdAt: new Date(),
+      fullName: shipping.fullName,
+      phone: shipping.phone,
+      email: email || "",
+      address: shipping.address,
+      ward: shipping.ward,
+      district: shipping.district,
+      city: shipping.city,
+      items: orderItemsPayload.map((item) => ({
+        name: item.product_name,
+        quantity: item.quantity,
+        unitPrice: item.unit_price,
+      })),
+      subtotal,
+      shippingFee,
+      total,
+      paymentMethod,
+      note: shipping.note || "",
+    };
+    after(() => sendOrderToSheet(sheetOrder));
 
     revalidatePath("/account");
     return { ok: true, data: { orderCode: order.order_code as string } };

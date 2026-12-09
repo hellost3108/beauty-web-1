@@ -95,6 +95,7 @@ const Checkout2026 = () => {
             const result = await createOrder({
                 fullName: storedDetails.fullName,
                 phone: storedDetails.phone,
+                email: storedDetails.email,
                 address: storedDetails.address,
                 ward: storedDetails.ward,
                 district: storedDetails.district,
