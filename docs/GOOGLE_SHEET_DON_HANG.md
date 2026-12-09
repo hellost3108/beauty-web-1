@@ -81,7 +81,8 @@ function doPost(e) {
 
 function getSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+  // Dùng trang tính tên "Đơn hàng" nếu có, nếu không thì dùng trang tính đầu tiên.
+  const sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
     sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#f3e6e7');
@@ -114,7 +115,7 @@ function testGhiDon() {
 1. Trong Apps Script, bấm biểu tượng **bánh răng (Cài đặt dự án)** ở cột bên trái.
 2. Kéo xuống **Thuộc tính tập lệnh → Thêm thuộc tính tập lệnh**.
 3. Thuộc tính: `SECRET`. Giá trị: một chuỗi khó đoán, ví dụ 32 ký tự ngẫu nhiên. Bấm **Lưu**.
-4. (Tuỳ chọn) Quay lại trình soạn thảo, chọn hàm `testGhiDon` → **Chạy**, cấp quyền khi Google hỏi. Mở Sheet sẽ thấy trang tính **"Đơn hàng"** có một dòng thử. Xoá dòng thử đi.
+4. (Tuỳ chọn) Quay lại trình soạn thảo, chọn hàm `testGhiDon` → **Chạy**, cấp quyền khi Google hỏi. Mở Sheet sẽ thấy một dòng thử ở trang tính đầu tiên (hoặc trang tính tên **"Đơn hàng"** nếu có). Xoá dòng thử đi.
 
 ## Bước 3. Triển khai thành Ứng dụng web
 
