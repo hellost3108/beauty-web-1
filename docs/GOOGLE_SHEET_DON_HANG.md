@@ -16,13 +16,15 @@ Dòng tiêu đề được tạo tự động ở lần ghi đầu tiên.
 
 1. Vào https://sheets.google.com, tạo bảng tính mới, ví dụ đặt tên **"Đơn hàng Melalogy"**.
 2. Trên menu: **Tiện ích mở rộng → Apps Script**.
-3. Xoá hết mã có sẵn trong `Code.gs`, dán toàn bộ đoạn mã dưới đây, bấm biểu tượng **Lưu**.
+3. Xoá hết mã có sẵn trong `Code.gs`, dán toàn bộ đoạn mã dưới đây, bấm biểu tượng **Lưu**. Thay `DAN_ID_SHEET_VAO_DAY` bằng ID của Sheet (phần giữa `/d/` và `/edit` trong link).
 
 ```javascript
 /**
  * Nhận đơn hàng từ website Melalogy và ghi vào trang tính "Đơn hàng".
  * Mã bí mật đặt trong Cài đặt dự án → Thuộc tính tập lệnh: SECRET
  */
+// ID của Google Sheet (phần giữa /d/ và /edit trong link).
+const SPREADSHEET_ID = 'DAN_ID_SHEET_VAO_DAY';
 const SHEET_NAME = 'Đơn hàng';
 const HEADERS = [
   'Thời gian đặt', 'Mã đơn', 'Họ tên', 'Số điện thoại', 'Email', 'Địa chỉ',
@@ -80,7 +82,7 @@ function doPost(e) {
 }
 
 function getSheet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   // Dùng trang tính tên "Đơn hàng" nếu có, nếu không thì dùng trang tính đầu tiên.
   const sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
   if (sheet.getLastRow() === 0) {
