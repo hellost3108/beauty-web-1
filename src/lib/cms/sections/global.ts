@@ -130,10 +130,11 @@ export const globalBank = defineSection({
     area("note", "Ghi chú chuyển khoản", { rows: 3 }),
   ],
   defaults: {
-    bankName: "Vietcombank",
-    accountName: "CONG TY TNHH MELALOGY",
-    accountNumber: "04600508888",
-    branch: "Chi nhánh TP.HCM",
+    // Để trống: thông tin cũ không đúng và chuyển khoản đang tạm chưa hỗ trợ.
+    bankName: "",
+    accountName: "",
+    accountNumber: "",
+    branch: "",
     note: "Vui lòng chuyển khoản đúng số tiền và ghi mã đơn hàng vào nội dung chuyển khoản để được xử lý nhanh nhất.",
   },
 });

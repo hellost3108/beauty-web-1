@@ -804,6 +804,18 @@
     border-color: color-mix(in oklch, var(--commerce-red) 30%, var(--commerce-line));
   }
 
+  .commerce-payment-options-2026 > button.is-disabled,
+  .commerce-payment-options-2026 > button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+    filter: grayscale(1);
+  }
+
+  .commerce-payment-options-2026 > button:disabled:hover {
+    transform: none;
+    border-color: inherit;
+  }
+
   .commerce-payment-options-2026 > button.is-selected {
     border-color: var(--commerce-red);
     color: var(--commerce-ink);

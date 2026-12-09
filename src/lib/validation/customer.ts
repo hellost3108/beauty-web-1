@@ -30,6 +30,7 @@ export const checkoutSchema = z.object({
   ward: z.string().optional().default(""),
   district: z.string().optional().default(""),
   city: z.string().min(1, "Vui lòng nhập tỉnh/thành phố"),
+  email: z.string().trim().max(254).optional().default(""),
   note: z.string().optional().default(""),
   paymentMethod: z.enum(["cod", "bank_transfer"]),
   saveAddress: z.boolean().optional().default(false),

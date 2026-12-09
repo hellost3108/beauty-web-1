@@ -27,7 +27,6 @@ import {
 } from '@/lib/checkoutDelivery';
 import { createClient } from '@/lib/supabase/client';
 import { createOrder } from '@/app/_actions/customer';
-import { useSection } from '@/components/cms/SectionsProvider';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,7 +40,6 @@ const formatVnd = (value: number) => `${value.toLocaleString('vi-VN')}đ`;
 
 const Checkout2026 = () => {
     const { cart, clearCart } = useShop();
-    const bankTransferInfo = useSection('global.bank');
     const router = useRouter();
     const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('cod');
     const [isLoading, setIsLoading] = useState(false);
@@ -95,6 +93,7 @@ const Checkout2026 = () => {
             const result = await createOrder({
                 fullName: storedDetails.fullName,
                 phone: storedDetails.phone,
+                email: storedDetails.email,
                 address: storedDetails.address,
                 ward: storedDetails.ward,
                 district: storedDetails.district,
@@ -121,9 +120,10 @@ const Checkout2026 = () => {
         }
     };
 
-    const paymentOptions: Array<{ id: PaymentMethod; title: string; note: string; icon: typeof Wallet }> = [
+    // Hiện chỉ hỗ trợ COD. Chuyển khoản hiển thị dạng "chưa hỗ trợ" và không chọn được.
+    const paymentOptions: Array<{ id: PaymentMethod; title: string; note: string; icon: typeof Wallet; disabled?: boolean }> = [
         { id: 'cod', title: 'Thanh toán COD', note: 'Khi nhận hàng', icon: Wallet },
-        { id: 'bank_transfer', title: 'Chuyển khoản', note: 'Xác nhận thủ công', icon: Banknote },
+        { id: 'bank_transfer', title: 'Chuyển khoản', note: 'Tạm chưa hỗ trợ', icon: Banknote, disabled: true },
     ];
 
     if (isCheckingAuth) {
@@ -192,8 +192,10 @@ const Checkout2026 = () => {
                                             type="button"
                                             role="radio"
                                             aria-checked={selected}
-                                            className={selected ? 'is-selected' : ''}
-                                            onClick={() => setPaymentMethod(option.id)}
+                                            aria-disabled={option.disabled || undefined}
+                                            disabled={option.disabled}
+                                            className={selected ? 'is-selected' : option.disabled ? 'is-disabled' : ''}
+                                            onClick={() => !option.disabled && setPaymentMethod(option.id)}
                                         >
                                             <span className="commerce-payment-icon-2026"><Icon /></span>
                                             <span><strong>{option.title}</strong><small>{option.note}</small></span>
@@ -204,23 +206,10 @@ const Checkout2026 = () => {
                             </div>
 
                             <div className="commerce-payment-details-2026" key={paymentMethod}>
-                                {paymentMethod === 'bank_transfer' && (
-                                    <div className="commerce-payment-message-2026">
-                                        <Banknote />
-                                        <div>
-                                            <strong>Chuyển khoản ngân hàng</strong>
-                                            <p>
-                                                {bankTransferInfo.bankName} · {bankTransferInfo.accountName} · STK {bankTransferInfo.accountNumber}.
-                                                {' '}Chi tiết đầy đủ và mã đơn hàng để ghi nội dung chuyển khoản sẽ hiện ra ngay sau khi bạn đặt hàng.
-                                            </p>
-                                        </div>
-                                    </div>
-                                )}
-
                                 {paymentMethod === 'cod' && (
                                     <div className="commerce-payment-message-2026">
                                         <Wallet />
-                                        <div><strong>Thanh toán khi nhận hàng</strong><p>Chuẩn bị đúng số tiền và thanh toán trực tiếp cho đơn vị vận chuyển khi nhận sản phẩm.</p></div>
+                                        <div><strong>Thanh toán khi nhận hàng</strong><p>Chuẩn bị đúng số tiền và thanh toán trực tiếp cho đơn vị vận chuyển khi nhận sản phẩm. Hiện website tạm chưa hỗ trợ thanh toán chuyển khoản.</p></div>
                                     </div>
                                 )}
                             </div>
