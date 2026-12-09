@@ -4,14 +4,13 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import InformationLayout from '@/components/InformationLayout';
-import { useSection } from '@/components/cms/SectionsProvider';
 import { COMPANY } from '@/lib/company';
 
 /*
  * Các trang chính sách phục vụ thông báo website với Bộ Công Thương.
  * Nội dung được viết trong mã nguồn (không lấy từ CMS) để luôn đầy đủ và khớp
  * với cách website thực sự vận hành (giỏ hàng → giao nhận → thanh toán COD /
- * chuyển khoản, miễn phí vận chuyển, tài khoản có sổ địa chỉ và lịch sử đơn).
+ * chuyển khoản tạm chưa hỗ trợ, miễn phí vận chuyển, tài khoản có sổ địa chỉ và lịch sử đơn).
  */
 
 export type PolicyKey = 'privacy' | 'payment' | 'shipping' | 'returns' | 'guide' | 'terms';
@@ -63,24 +62,6 @@ const contactSection = (heading = 'Thông tin liên hệ'): PolicySection => ({
   ),
 });
 
-const BankDetails = () => {
-  const bank = useSection('global.bank');
-  return (
-    <div data-info-callout>
-      <p>
-        <strong>Ngân hàng:</strong> {bank.bankName}
-        {bank.branch ? ` – ${bank.branch}` : ''}
-        <br />
-        <strong>Chủ tài khoản:</strong> {bank.accountName}
-        <br />
-        <strong>Số tài khoản:</strong> {bank.accountNumber}
-        <br />
-        <strong>Nội dung chuyển khoản:</strong> Mã đơn hàng (hiển thị ngay sau khi đặt hàng) + số điện thoại đặt hàng
-      </p>
-    </div>
-  );
-};
-
 const policies: Record<PolicyKey, Policy> = {
   privacy: {
     path: '/privacy',
@@ -110,7 +91,7 @@ const policies: Record<PolicyKey, Policy> = {
         body: (
           <ul>
             <li>Tiếp nhận, xác nhận, xử lý và giao đơn hàng; liên hệ khách hàng khi giao hàng.</li>
-            <li>Xác nhận thanh toán (đối chiếu chuyển khoản), xuất hoá đơn, chứng từ khi khách hàng yêu cầu.</li>
+            <li>Xác nhận thanh toán, xuất hoá đơn, chứng từ khi khách hàng yêu cầu.</li>
             <li>Tạo và quản lý tài khoản: thông tin cá nhân, sổ địa chỉ, lịch sử và trạng thái đơn hàng.</li>
             <li>Giải quyết yêu cầu đổi trả, hoàn tiền, bảo hành, khiếu nại và tư vấn sử dụng sản phẩm.</li>
             <li>Gửi thông tin sản phẩm, ưu đãi, bản tin — chỉ khi khách hàng đăng ký nhận và có thể huỷ bất cứ lúc nào.</li>
@@ -146,7 +127,7 @@ const policies: Record<PolicyKey, Policy> = {
             </ul>
             <p>
               Website <strong>không thu thập và không lưu trữ</strong> thông tin thẻ ngân hàng, thẻ tín dụng của khách
-              hàng. Thanh toán chuyển khoản được khách hàng thực hiện trực tiếp qua ứng dụng ngân hàng của mình.
+              hàng. Hiện website chỉ áp dụng thanh toán khi nhận hàng (COD).
             </p>
           </>
         ),
@@ -173,8 +154,7 @@ const policies: Record<PolicyKey, Policy> = {
             <ul>
               <li>Nhân viên được phân quyền của {COMPANY.legalName} phụ trách xử lý đơn hàng và chăm sóc khách hàng.</li>
               <li>
-                Đơn vị vận chuyển đối tác: chỉ nhận họ tên, số điện thoại, địa chỉ người nhận và số tiền thu hộ (với đơn
-                COD) để giao hàng.
+                Đơn vị vận chuyển đối tác: chỉ nhận họ tên, số điện thoại, địa chỉ người nhận và số tiền thu hộ để giao hàng.
               </li>
               <li>
                 Nhà cung cấp hạ tầng kỹ thuật (máy chủ website, cơ sở dữ liệu, dịch vụ email) theo hợp đồng và có nghĩa vụ
@@ -251,7 +231,7 @@ const policies: Record<PolicyKey, Policy> = {
     eyebrow: 'Thanh toán',
     title: 'Chính sách thanh toán',
     intro:
-      'Các phương thức thanh toán được chấp nhận khi mua hàng trên website Melalogy và quy trình xác nhận thanh toán.',
+      'Phương thức thanh toán được chấp nhận khi mua hàng trên website Melalogy và quy trình xác nhận đơn hàng.',
     sections: [
       {
         heading: '1. Phạm vi áp dụng',
@@ -264,53 +244,55 @@ const policies: Record<PolicyKey, Policy> = {
         ),
       },
       {
-        heading: '2. Thanh toán khi nhận hàng (COD)',
+        heading: '2. Phương thức thanh toán: thanh toán khi nhận hàng (COD)',
         body: (
           <>
             <p>
-              Khách hàng chọn <strong>“Thanh toán COD”</strong> ở bước Thanh toán. Khi nhận hàng, khách hàng kiểm tra
-              hàng hoá theo Chính sách vận chuyển, sau đó thanh toán toàn bộ giá trị đơn hàng bằng tiền mặt (hoặc hình
-              thức đơn vị vận chuyển hỗ trợ) cho nhân viên giao hàng.
+              Hiện tại website <strong>chỉ áp dụng hình thức thanh toán khi nhận hàng (COD)</strong>. Ở bước Thanh toán,
+              khách hàng chọn <strong>“Thanh toán COD”</strong> và bấm “Đặt hàng”.
             </p>
-            <p>Khách hàng không phải trả thêm bất kỳ khoản phí nào ngoài số tiền được ghi trên đơn hàng.</p>
-          </>
-        ),
-      },
-      {
-        heading: '3. Chuyển khoản ngân hàng',
-        body: (
-          <>
             <p>
-              Khách hàng chọn <strong>“Chuyển khoản”</strong> ở bước Thanh toán. Sau khi bấm “Đặt hàng”, website hiển thị
-              mã đơn hàng cùng thông tin tài khoản nhận tiền:
-            </p>
-            <BankDetails />
-            <p>
-              Vui lòng chuyển khoản <strong>đúng số tiền</strong> và ghi <strong>mã đơn hàng</strong> trong nội dung
-              chuyển khoản. Chúng tôi chỉ nhận chuyển khoản vào tài khoản ngân hàng được công bố trên website; không yêu
-              cầu khách hàng chuyển tiền vào tài khoản cá nhân nào khác.
+              Khi nhận hàng, khách hàng kiểm tra hàng hoá theo{' '}
+              <Link href="/chinh-sach-van-chuyen">Chính sách vận chuyển</Link>, sau đó thanh toán toàn bộ giá trị đơn hàng
+              bằng tiền mặt (hoặc hình thức mà đơn vị vận chuyển hỗ trợ) cho nhân viên giao hàng. Khách hàng không phải trả
+              thêm bất kỳ khoản phí nào ngoài số tiền ghi trên đơn hàng.
             </p>
           </>
         ),
       },
       {
-        heading: '4. Quy trình xác nhận thanh toán',
+        heading: '3. Các hình thức chưa hỗ trợ',
+        body: (
+          <>
+            <p>
+              Website <strong>tạm chưa hỗ trợ</strong> thanh toán trực tuyến: chuyển khoản ngân hàng, thẻ ngân hàng, thẻ tín
+              dụng và ví điện tử. Khi các hình thức này được áp dụng, chúng tôi sẽ cập nhật trên trang này và hiển thị tại
+              bước Thanh toán.
+            </p>
+            <div data-info-callout>
+              <p>
+                {COMPANY.legalName} không yêu cầu khách hàng chuyển khoản trước cho bất kỳ đơn hàng nào đặt trên website.
+                Nếu nhận được yêu cầu chuyển tiền nhân danh {COMPANY.brandName}, vui lòng không thực hiện và liên hệ ngay số{' '}
+                {COMPANY.phoneDisplay}.
+              </p>
+            </div>
+          </>
+        ),
+      },
+      {
+        heading: '4. Quy trình xác nhận đơn hàng',
         body: (
           <ul>
             <li>
               Đơn hàng mới ở trạng thái <strong>“Chờ xác nhận”</strong>. Nhân viên kiểm tra và xác nhận đơn qua điện thoại
               hoặc email trong giờ làm việc ({COMPANY.hours}).
             </li>
+            <li>Sau khi xác nhận, đơn được đóng gói và bàn giao cho đơn vị vận chuyển.</li>
             <li>
-              Với đơn chuyển khoản: sau khi đối chiếu đúng số tiền và mã đơn, trạng thái thanh toán chuyển sang{' '}
-              <strong>“Đã thanh toán”</strong> và đơn được chuẩn bị giao. Thời gian xác nhận thông thường trong vòng 24 giờ
-              làm việc.
+              Đơn được ghi nhận <strong>“Đã thanh toán”</strong> khi khách hàng nhận hàng và thanh toán cho nhân viên giao
+              hàng.
             </li>
-            <li>
-              Đơn chuyển khoản chưa nhận được tiền sau 48 giờ kể từ khi đặt có thể bị huỷ; chúng tôi sẽ liên hệ khách hàng
-              trước khi huỷ.
-            </li>
-            <li>Khách hàng theo dõi trạng thái đơn và trạng thái thanh toán tại mục “Đơn hàng của tôi” trong trang Tài khoản.</li>
+            <li>Khách hàng theo dõi trạng thái đơn tại mục “Đơn hàng của tôi” trong trang Tài khoản.</li>
           </ul>
         ),
       },
@@ -328,12 +310,15 @@ const policies: Record<PolicyKey, Policy> = {
         body: (
           <ul>
             <li>Website sử dụng kết nối mã hoá HTTPS/SSL cho toàn bộ quá trình đặt hàng.</li>
-            <li>Website không yêu cầu và không lưu trữ số thẻ, mã OTP hay mật khẩu ngân hàng của khách hàng.</li>
+            <li>Website không yêu cầu và không lưu trữ số thẻ, tài khoản ngân hàng, mã OTP hay mật khẩu ngân hàng của khách hàng.</li>
             <li>
-              Nhân viên {COMPANY.brandName} không bao giờ yêu cầu khách hàng cung cấp mã OTP. Nếu nhận được yêu cầu đáng
-              ngờ, vui lòng liên hệ ngay số {COMPANY.phoneDisplay}.
+              Nhân viên {COMPANY.brandName} không bao giờ yêu cầu khách hàng cung cấp mã OTP hoặc chuyển tiền trước. Nếu nhận
+              được yêu cầu đáng ngờ, vui lòng liên hệ ngay số {COMPANY.phoneDisplay}.
             </li>
-            <li>Hoàn tiền (nếu có) được thực hiện theo Chính sách đổi trả và hoàn tiền.</li>
+            <li>
+              Hoàn tiền (nếu có) được thực hiện theo{' '}
+              <Link href="/chinh-sach-doi-tra">Chính sách đổi trả và hoàn tiền</Link>.
+            </li>
           </ul>
         ),
       },
@@ -362,7 +347,7 @@ const policies: Record<PolicyKey, Policy> = {
         body: (
           <>
             <ul>
-              <li>Đơn hàng được xác nhận và đóng gói trong 1–2 ngày làm việc kể từ khi đặt (đơn chuyển khoản: kể từ khi xác nhận thanh toán).</li>
+              <li>Đơn hàng được xác nhận và đóng gói trong 1–2 ngày làm việc kể từ khi đặt.</li>
               <li>Khu vực nội thành TP. Hồ Chí Minh: dự kiến 1–2 ngày làm việc sau khi bàn giao cho đơn vị vận chuyển.</li>
               <li>Các tỉnh, thành phố khác: dự kiến 3–5 ngày làm việc; khu vực huyện, xã vùng xa có thể đến 7 ngày làm việc.</li>
             </ul>
@@ -411,7 +396,7 @@ const policies: Record<PolicyKey, Policy> = {
             </p>
             <p>
               Nếu kiện hàng bị móp, rách, ướt, có dấu hiệu đã bị mở hoặc không đúng sản phẩm, khách hàng có quyền từ chối
-              nhận hàng (không phải thanh toán với đơn COD) và báo ngay cho chúng tôi. Chúng tôi khuyến khích quay video khi
+              nhận hàng (không phải thanh toán) và báo ngay cho chúng tôi. Chúng tôi khuyến khích quay video khi
               mở hộp để thuận tiện giải quyết khi có sai sót.
             </p>
           </>
@@ -428,7 +413,7 @@ const policies: Record<PolicyKey, Policy> = {
             </li>
             <li>
               <strong>Đơn vị vận chuyển:</strong> giao hàng đúng địa chỉ, đúng thời gian dự kiến; thu hộ đúng số tiền ghi
-              trên đơn (với đơn COD); cho phép khách hàng kiểm tra ngoại quan trước khi nhận; bồi thường cho người bán khi
+              trên đơn; cho phép khách hàng kiểm tra ngoại quan trước khi nhận; bồi thường cho người bán khi
               làm hư hỏng, thất lạc hàng hoá theo hợp đồng vận chuyển.
             </li>
             <li>
@@ -536,9 +521,12 @@ const policies: Record<PolicyKey, Policy> = {
         body: (
           <>
             <ul>
-              <li>Đơn thanh toán chuyển khoản: hoàn về tài khoản ngân hàng đã chuyển khoản.</li>
-              <li>Đơn thanh toán COD: hoàn bằng chuyển khoản vào tài khoản ngân hàng đứng tên khách hàng cung cấp.</li>
-              <li>Đơn đã chuyển khoản nhưng bị huỷ trước khi giao (do khách hàng hoặc do hết hàng): hoàn 100% giá trị đã thanh toán.</li>
+              <li>
+                Đơn đã thanh toán khi nhận hàng (COD): hoàn tiền bằng chuyển khoản vào tài khoản ngân hàng do khách hàng
+                cung cấp (đứng tên khách hàng hoặc người được khách hàng chỉ định).
+              </li>
+              <li>Số tiền hoàn bằng giá trị sản phẩm được chấp nhận trả lại, cộng phí gửi trả nếu lỗi thuộc về người bán.</li>
+              <li>Đơn bị huỷ trước khi giao: khách hàng chưa thanh toán nên không phát sinh hoàn tiền.</li>
             </ul>
             <p>
               Thời gian hoàn tiền: trong vòng <strong>07 ngày làm việc</strong> kể từ khi yêu cầu được chấp nhận. Thời
@@ -608,13 +596,13 @@ const policies: Record<PolicyKey, Policy> = {
         body: (
           <>
             <p>
-              Chọn <strong>Thanh toán COD</strong> (trả tiền khi nhận hàng) hoặc <strong>Chuyển khoản</strong>, kiểm tra lại
-              sản phẩm, địa chỉ và tổng tiền, sau đó bấm <strong>“Đặt hàng”</strong>. Bằng việc đặt hàng, bạn đồng ý với{' '}
+              Chọn <strong>Thanh toán COD</strong> (trả tiền khi nhận hàng; hiện website chưa hỗ trợ chuyển khoản), kiểm tra
+              lại sản phẩm, địa chỉ và tổng tiền, sau đó bấm <strong>“Đặt hàng”</strong>. Bằng việc đặt hàng, bạn đồng ý với{' '}
               <Link href="/terms">Quy định chung</Link> và <Link href="/privacy">Chính sách bảo mật</Link>.
             </p>
             <p>
-              Màn hình xác nhận sẽ hiển thị <strong>mã đơn hàng</strong>. Với đơn chuyển khoản, thông tin tài khoản nhận và
-              nội dung cần ghi được hiển thị ngay tại đây (xem <Link href="/chinh-sach-thanh-toan">Chính sách thanh toán</Link>).
+              Màn hình xác nhận sẽ hiển thị <strong>mã đơn hàng</strong>. Bạn thanh toán cho nhân viên giao hàng khi nhận
+              hàng (xem <Link href="/chinh-sach-thanh-toan">Chính sách thanh toán</Link>).
             </p>
           </>
         ),
@@ -633,7 +621,7 @@ const policies: Record<PolicyKey, Policy> = {
         heading: 'Bước 7. Nhận hàng',
         body: (
           <p>
-            Kiểm tra ngoại quan kiện hàng khi nhận, thanh toán (với đơn COD) và giữ lại hoá đơn, phiếu giao hàng. Xem chi tiết
+            Kiểm tra ngoại quan kiện hàng khi nhận, thanh toán cho nhân viên giao hàng và giữ lại hoá đơn, phiếu giao hàng. Xem chi tiết
             tại <Link href="/chinh-sach-van-chuyen">Chính sách vận chuyển</Link> và{' '}
             <Link href="/chinh-sach-doi-tra">Chính sách đổi trả</Link>.
           </p>

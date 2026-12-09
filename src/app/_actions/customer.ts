@@ -104,6 +104,9 @@ export async function createOrder(input: unknown): Promise<ActionResult<{ orderC
   try {
     const { supabase, userId } = await requireUserId();
     const { items, paymentMethod, saveAddress, email, ...shipping } = parsed.data;
+    if (paymentMethod !== "cod") {
+      return { ok: false, error: "Hiện website chỉ hỗ trợ thanh toán khi nhận hàng (COD)." };
+    }
 
     const productIds = items.map((item) => item.productId);
     const { data: products, error: productsError } = await supabase

@@ -67,10 +67,15 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [globalSections, products] = await Promise.all([
+  const [allGlobalSections, products] = await Promise.all([
     getSectionRows(["global"]),
     getStorefrontProducts(),
   ]);
+  // Chuyển khoản đang tạm ngừng: không gửi thông tin tài khoản ngân hàng xuống trình duyệt.
+  // Dữ liệu vẫn giữ nguyên trong Admin.
+  const globalSections = Object.fromEntries(
+    Object.entries(allGlobalSections).filter(([key]) => key !== "global.bank"),
+  );
 
   return (
     <html lang="vi" className={`${monaSans.variable} ${richContentFontVariables}`}>
