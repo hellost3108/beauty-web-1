@@ -1,10 +1,8 @@
-import CmsSections from "@/components/cms/CmsSections";
-import Terms from "@/views/Terms";
+import type { Metadata } from 'next';
+import PolicyPage from '@/views/policies/PolicyPage';
+
+export const metadata: Metadata = { title: 'Quy định chung', alternates: { canonical: '/terms' } };
 
 export default function Page() {
-    return (
-        <CmsSections modules={["info"]}>
-            <Terms />
-        </CmsSections>
-    );
+  return <PolicyPage policy="terms" />;
 }

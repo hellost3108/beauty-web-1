@@ -2301,6 +2301,39 @@ html {
   color: var(--mlg-white);
 }
 
+.mlg-footer__company {
+  display: grid;
+  gap: 0.3rem;
+  width: var(--mlg-shell);
+  margin-inline: auto;
+  padding-block: 1.25rem;
+  border-top: 1px solid color-mix(in oklab, var(--mlg-white) 10%, transparent);
+  color: color-mix(in oklab, var(--mlg-white) 62%, transparent);
+  font-size: 0.74rem;
+  line-height: 1.6;
+}
+
+.mlg-footer__company p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.mlg-footer__company-name {
+  color: var(--mlg-white);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.mlg-footer__company a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.mlg-footer__company a:hover {
+  color: var(--mlg-white);
+}
+
 .mlg-footer--compact .mlg-footer__inner {
   gap: 1.25rem clamp(1.5rem, 4vw, 3rem);
   padding-block: clamp(1.5rem, 2.5vw, 2.25rem);
@@ -2332,9 +2365,21 @@ html {
     padding-block: 1.5rem;
   }
 
+  .mlg-footer__company {
+    font-size: 0.78rem;
+  }
+
+  .mlg-footer__legal nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 1rem;
+    width: 100%;
+  }
+
   .mlg-footer__legal {
     align-items: flex-start;
     padding-block: 1rem 1.25rem;
+    font-size: 0.76rem;
     line-height: 1.55;
   }
 }

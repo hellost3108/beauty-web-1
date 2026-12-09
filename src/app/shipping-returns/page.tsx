@@ -1,10 +1,6 @@
-import CmsSections from "@/components/cms/CmsSections";
-import ShippingReturns from "@/views/ShippingReturns";
+import { permanentRedirect } from 'next/navigation';
 
+// Trang cũ "Vận chuyển & đổi trả" đã tách thành hai chính sách riêng.
 export default function Page() {
-    return (
-        <CmsSections modules={["info"]}>
-            <ShippingReturns />
-        </CmsSections>
-    );
+  permanentRedirect('/chinh-sach-van-chuyen');
 }

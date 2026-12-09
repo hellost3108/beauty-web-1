@@ -306,7 +306,7 @@ export const homeContact = defineSection({
         title: "Chăm sóc khách hàng",
         copy: "Đơn hàng, sử dụng sản phẩm hoặc những vấn đề cần hỗ trợ.",
         linkLabel: "Liên hệ CSKH",
-        href: "/shipping-returns",
+        href: "/chinh-sach-doi-tra",
       },
       {
         title: "Hợp tác cùng Melalogy",
